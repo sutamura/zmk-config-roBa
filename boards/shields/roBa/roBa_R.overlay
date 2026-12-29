@@ -1,5 +1,5 @@
 #include "roBa.dtsi"
-#include <input/processors.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 &default_transform {
     col-offset = <6>;
@@ -15,43 +15,11 @@
             ;
 };
 
-&zip_temp_layer {
-    require-prior-idle-ms = <200>;
-    excluded-positions = <
-        17 // ,
-        18 // A
-        19 // E
-        20 // I
-        21 // C
-        29
-        30
-        31
-        32
-    >;
-};
-
 / {
-    trackball_listener: trackball_listener {
+    trackball_listener {
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-
-        input-processors = <&zip_temp_layer 5 10000>;
-
-        scroller {
-            layers = <3>;
-            input-processors = <
-                &zip_xy_to_scroll_mapper
-                &zip_scroll_scaler 1 16
-            >;
-        };
-    };
-};
-
-&trackball_listener {
-    scroller {
-        layers = <3>;
-        input-processors = <&zip_xy_to_scroll_mapper>;
     };
 };
 
@@ -86,7 +54,11 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "cormoran,pmw3610";
+        cpi = <1400>;
+        evt-type = <INPUT_EV_REL>;
+        x-input-code = <INPUT_REL_X>;
+        y-input-code = <INPUT_REL_Y>;
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
